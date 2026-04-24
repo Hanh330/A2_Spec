@@ -1,0 +1,200 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+@font-face {
+  font-family: "Impact Label Reversed";
+  src: url("Impact Label Reversed.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.poster {
+  width: 100%;
+  height: 2000px;
+  background: #e10600;
+  color: #fff;
+  position: relative;
+  padding: 40px;
+  font-family: 'Rodchenko W08 Bold', sans-serif;
+  overflow: hidden;
+}
+
+.top-note {
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin-top: 120px;
+  font-family: "Impact Label Reversed", sans-serif;
+  color: black
+}
+
+.sdg {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  font-size: 172px;
+  font-weight: bold;
+  opacity: 0.9;
+}
+
+.title {
+  font-family: 'Rodchenko W08 Bold', sans-serif;
+  font-size: 172px;
+  margin-top: 10px;
+}
+
+.quote {
+  margin-top: 40px;
+  font-size: 82px;
+  line-height: 1.1;
+  font-weight: bold;
+  color: black;
+  letter-spacing: 1px;
+}
+
+.quote-author {
+  font-size: 20px;
+  margin-top: 20px;
+  letter-spacing: 2px;
+  font-family: Impact Label Reversed, sans-serif;
+}
+
+.paragraph {
+  position: absolute;
+  top: 450px;
+  right: 40px;
+  width: 440px;
+  font-size: 22px;
+  line-height: 1.6;
+  font-family: Impact Label Reversed, sans-serif;
+  color: black;
+}
+
+.callout {
+  position: absolute;
+  margin-top: 220px;
+  left: 40px;
+  font-size: 82px;
+  line-height: 1.2;
+}
+
+.footer {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 22px;
+  line-height: 1.6;
+  font-family: impact label reversed, sans-serif;
+  color: black;
+}
+
+.circle {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 2px solid white;
+  border-radius: 50%;
+  animation: pulse 2s infinite ease-in-out;
+  display: block;
+  cursor: pointer;
+}
+
+/* existing pseudo rings */
+.circle::before,
+.circle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.circle::before {
+  transform: scale(0.8);
+}
+
+.circle::after {
+  transform: scale(0.6);
+}
+
+/* NEW rings */
+.circle span {
+  position: absolute;
+  inset: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.circle span:nth-child(1) {
+  transform: scale(0.4);
+}
+
+.circle span:nth-child(2) {
+  transform: scale(0.2);
+}
+
+.circle.left {
+  width: 380px;
+  height: 380px;
+  bottom: 800px;
+  left: -100px;
+  /*box-shadow:
+    0 0 0 40px rgba(255,255,255,0.1),
+    0 0 0 80px rgba(255,255,255,0.1),
+    0 0 0 120px rgba(255,255,255,0.1);*/
+}
+
+.circle.right {
+  width: 550px;
+  height: 550px;
+  bottom: 300px;
+  right: -100px;
+  /*box-shadow:
+    0 0 0 40px rgba(255,255,255,0.1),
+    0 0 0 80px rgba(255,255,255,0.1),
+    0 0 0 120px rgba(255,255,255,0.1);*/
+}
+
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  color: white;
+  text-decoration: none;
+  font-family: 'Rodchenko W08 Bold', sans-serif;
+  font-size: 18px;
+  border: 2px solid white;
+  padding: 8px 16px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: white;
+  color: black;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
